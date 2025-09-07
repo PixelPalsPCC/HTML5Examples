@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta lang="UTF-8">
+    <style>
+        #mycanvas {
+            border: 1px solid gold;
+        }
+    </style>
+</head>
+
+<body>
+    <br>
+    <canvas id="mycanvas" width="1890" height="1930"></canvas>
+
+    <script>
+        var lastDownTarget, canvas;
+        window.onload = function () {
+            canvas = document.getElementById('canvas');
+
+            document.addEventListener('mousedown', function (event) {
+                lastDownTarget = event.target;
+                // alert('mousedown');
+                console.log(event);
+            }, false);
+
+            document.addEventListener('keydown', function (event) {
+                if (lastDownTarget == canvas) {
+                    // alert('keydown');
+
+                    console.log(event);
+                }
+            }, false);
+        }
+        var c = document.getElementById("mycanvas");
+        var ctx = c.getContext("2d");
+        var underline = function (ctx, text, x, y, size, color, thickness, offset) {
+            var width = ctx.measureText(text).width;
+            ctx.textAlign = "left";
+
+            switch (ctx.textAlign) {
+                case "center":
+                    x -= (width / 2);
+                    break;
+                case "right":
+                    x -= width;
+                    break;
+            }
+
+            y += size + offset;
+
+            ctx.beginPath();
+            ctx.strokeStyle = color;
+            ctx.lineWidth = thickness;
+            ctx.moveTo(x, y);
+            ctx.lineTo(x + width, y);
+            ctx.stroke();
+
+        }
+
+        var textUnderline = function (context, text, x, y, color, textSize, align) {
+
+            //Get the width of the text
+            var textWidth = context.measureText(text).width;
+
+            //var to store the starting position of text (X-axis)
+            var startX;
+
+            //var to store the starting position of text (Y-axis)
+            // I have tried to set the position of the underline according 
+            // to size of text. You can change as per your need
+            var startY = y + (parseInt(textSize) / 15);
+
+            //var to store the end position of text (X-axis)
+            var endX;
+
+            //var to store the end position of text (Y-axis)
+            //It should be the same as start position vertically. 
+            var endY = startY;
+
+            //To set the size line which is to be drawn as underline.
+            //Its set as per the size of the text. Feel free to change as per need.
+            var underlineHeight = parseInt(textSize) / 15;
+
+            //Because of the above calculation we might get the value less 
+            //than 1 and then the underline will not be rendered. this is to make sure 
+            //there is some value for line width.
+            if (underlineHeight < 1) {
+                underlineHeight = 1;
+            }
+
+            context.beginPath();
+            if (align == "center") {
+                startX = x - (textWidth / 2);
+                endX = x + (textWidth / 2);
+            } else if (align == "right") {
+                startX = x - textWidth;
+                endX = x;
+            } else {
+                startX = x;
+                endX = x + textWidth;
+            }
+
+            context.strokeStyle = color;
+            context.lineWidth = underlineHeight;
+            context.moveTo(startX, startY);
+            context.lineTo(endX, endY);
+            context.stroke();
+        }
+
+
+
+        //Draw Linear Gradient
+        // Create gradient
+        var grd = ctx.createLinearGradient(0, 0, 200, 0);
+        grd.addColorStop(0, "red");
+        grd.addColorStop(1, "white");
+
+        // Fill with gradient
+        // ctx.fillStyle = grd;
+        // ctx.fillRect(10, 10, 150, 80)
+
+        // //draw diagonal line
+        // ctx.moveTo(100, 200);
+        // ctx.lineTo(200, 350);
+        // ctx.stroke();
+
+        // //draw circle
+        // ctx.beginPath();
+        // ctx.arc(295, 50, 40, 0, 2 * Math.PI);
+        // ctx.stroke();
+
+
+        //write text
+        ctx.font = "20px Arial";
+        ctx.fillStyle = "red";
+        ctx.fillText("WEBSITES & WEB APPLICATIONS", 10, 50);
+        underline(ctx, "WEBSITES & WEB APPLICATIONS", 10, 50, 5, "red", 1, 0);
+        ctx.fillStyle = "blue";
+        ctx.fillText(" - Static Websites", 10, 100);
+        ctx.fillStyle = "green";
+        ctx.fillText(" - Dynamic Websites", 10, 125);
+
+
+        //write text
+        ctx.fillStyle = "blue";
+        ctx.fillText("STATIC WEBSITES", 10, 225);
+        underline(ctx, "STATIC WEBSITES", 10, 225, 5, "blue", 1, 0);
+        ctx.font = "20px Arial";
+        ctx.fillText(" - HTML", 10, 270);
+        ctx.fillText(" - CSS", 10, 300);
+        ctx.fillText(" - JavaScript", 10, 330);
+        ctx.fillText(" + PixelPalsPCC.com (using Filezilla with Mochahost.com)", 550, 270);
+        ctx.fillText(" + AWS S3 (aws.amazon.com/s3)", 550, 300);
+        ctx.fillText(" + GitHub Pages (username.github.io/repositoryname)", 550, 330);
+
+
+        
+        
+        ctx.fillStyle = "green";
+        ctx.fillText("DYNAMIC WEBSITES", 10, 400);
+        underline(ctx, "DYNAMIC WEBSITES", 10, 400, 5, "green", 1, 0);
+        //write text
+        ctx.fillText(" - PHP (html,css,js)", 10, 440);
+        ctx.fillText(" - MySQL", 10, 470);
+        // ctx.fillText(" - WordPress.com ", 10, 500);
+        ctx.fillText(" + WordPress.com", 550, 440);
+        // ctx.fillText(" + WordPress.com / Wix.com / SquareSpace.com", 550, 770);
+        ctx.fillText(" + WordPress on AWS EC2 (aws.amazon.com/ec2)", 550, 470);
+        ctx.fillText(" + WordPress on 000WebHost (by Hostinger.com)", 550, 500);
+
+
+
+        
+        ctx.fillStyle = "gray";
+        ctx.fillText("CONTENT MANAGEMENT SYSTEMS (Dynamic Web Applications)", 10, 550); 
+        underline(ctx, "CONTENT MANAGEMENT SYSTEMS", 10, 550, 5, "black", 1, 0);
+        //write text
+        ctx.font = "20px Arial";
+        // ctx.fillStyle = "green";
+        ctx.fillText("Open Source (LAMP stack):", 10, 590);
+        // ctx.fillText(" + WordPress.com/Wix/SquareSpace", 550, 620);
+        ctx.fillText(" - WordPress.org",10, 620);
+        ctx.fillText(" - Drupal", 10, 650);
+        ctx.fillText(" - Joomla", 10, 680);
+        // ctx.fillStyle = "orange";
+        ctx.fillText("Closed Source (Proprietary):",  550, 590);
+        ctx.fillText(" + WordPress.com/Wix/SquareSpace", 550, 620);
+        ctx.fillText(" + PCC Canvas (hosted on AWS)", 550, 650);
+        ctx.fillText(" + Adobe Experience Manager", 550, 680);
+        ctx.fillStyle = "black";
+        // ctx.fillText(" - Dynamic Web Application", 10, 710);
+        // ctx.fillText(" - Adobe Experience Manager", 10, 680);
+        // ctx.fillText(" - WordPress.com", 10, 590);
+        // ctx.fillText(" - Wix/SquareSpace", 10, 620);
+        // ctx.fillText(" - Canvas", 10, 650);
+        
+
+
+
+        
+        ctx.fillStyle = "purple";
+        ctx.fillText("DOMAIN MANAGEMENT", 10, 750); 
+        underline(ctx, "DOMAIN MANAGEMENT", 10, 750, 5, "black", 1, 0);
+        //write text
+        ctx.font = "20px Arial";
+        ctx.fillStyle = "purple";
+        ctx.fillText(" - ICANN", 10, 790);
+        ctx.fillText(" - Registrars", 10, 820);
+        ctx.fillText(" - Web hosts & Email hosts", 10, 850);
+        // ctx.fillStyle = "blue";
+        ctx.fillText(" + Client vs. Server (including Cloud Computing)", 550, 790);
+        ctx.fillText(" + Whois", 550, 820);
+        ctx.fillText(" + URL  = Port & Subdomain.Domain.TopLevelDomain/path/file.extension", 550, 850);
+        // ctx.fillText(" + URL  = Port & Subdomain.Domain.TopLevelDomain/path/file.extension", 550, 880);
+        ctx.fillStyle = "black";
+        // ctx.fillText(" - Dynamic Web Application", 10, 710);
+        // ctx.fillText(" - Adobe Experience Manager", 10, 680);
+        // ctx.fillText(" - WordPress.com", 10, 590);
+        // ctx.fillText(" - Wix/SquareSpace", 10, 620);
+        // ctx.fillText(" - Canvas", 10, 650);
+        
+
+
+
+        
+        ctx.fillStyle = "blue";
+        ctx.fillText("SOFTWARE PROGRAMS", 10, 950); 
+        underline(ctx, "SOFTWARE PROGRAMS", 10, 950, 5, "black", 1, 0);
+        //write text
+        ctx.font = "20px Arial";
+        ctx.fillStyle = "blue";
+        ctx.fillText(" - Visual Studio Code (and Extensions)", 10, 990);
+        ctx.fillText(" - Web browser (Chrome, Firefox, Safari)", 10, 1020);
+        ctx.fillText(" - Filezilla", 10, 1050);
+        ctx.fillText(" - GitHub Desktop", 10, 1080);
+        ctx.fillText(" - Git", 10, 1110);
+
+        
+
+        
+        ctx.fillStyle = "green";
+        ctx.fillText("DATA", 550, 950); 
+        underline(ctx, "DATA", 550, 950, 5, "black", 1, 0);
+        ctx.fillStyle = "green";
+        ctx.fillText(" - MySQL (MariaDB) Database", 550, 990);
+        ctx.fillText(" - XML (eXtensible Markup Language)", 550, 1020);
+        ctx.fillText(" - JSON (JavaScript Object Notation)", 550, 1050);
+        ctx.fillText(" - CSV (Comma Separated Values)", 550, 1080);
+
+
+        
+        ctx.fillStyle = "black";
+        ctx.fillText("WORDPRESS", 1050, 950); 
+        underline(ctx, "WORDPRESS", 1050, 950, 5, "black", 1, 0);
+        ctx.fillText(" - WordPress.org vs. WordPress.com", 1050, 990);
+        ctx.fillText(" - Parent theme vs. Child theme", 1050, 1020);
+        ctx.fillText(" - Posts vs. Pages", 1050, 1050);
+        ctx.fillText(" - Themes vs. Plugins", 1050, 1080);
+        ctx.fillText(" - User roles", 1050, 1110);
+
+
+
+
+
+
+        
+        ctx.fillStyle = "orange";
+        ctx.fillText("CASCADING STYLE SHEETS - CSS", 10, 1200); 
+        underline(ctx, "CASCADING STYLE SHEETS - CSS", 10, 1200, 5, "orange", 1, 0);
+        //write text
+        ctx.font = "20px Arial";
+        ctx.fillText(" - Box Model", 10, 1240);
+        ctx.fillText(" - Flexbox", 10, 1270);
+        ctx.fillText(" - CSS Grid", 10, 1300);
+        ctx.fillText(" - Tables", 10, 1330);
+        ctx.fillText(" - Responsive Design", 10, 1360);
+
+        
+
+        
+        ctx.fillStyle = "black";
+        ctx.fillText("JAVASCRIPT - JS", 550, 1200); 
+        underline(ctx, "JAVASCRIPT - JS", 550, 1200, 5, "black", 1, 0);
+        ctx.fillText(" - Objects", 550, 1240);
+        ctx.fillText(" - Variables", 550, 1270);
+        ctx.fillText(" - Functions", 550, 1300);
+        ctx.fillText(" - Accessing the DOM", 550, 1330);
+        ctx.fillText(" - JSON", 550, 1360);
+
+
+        
+        ctx.fillStyle = "red";
+        ctx.fillText("HYPERTEXT MARKUP LANGUAGE - HTML", 1050, 1200); 
+        underline(ctx, "HYPERTEXT MARKUP LANGUAGE - HTML", 1050, 1200, 5, "red", 1, 0);
+        ctx.fillText(" - DTD - Document Type Definition", 1050, 1240);
+        ctx.fillText(" - HTML, Head, & Body tags", 1050, 1270);
+        ctx.fillText(" - Presentation/Structure", 1050, 1300);
+        ctx.fillText(" - Nesting & Empty tags", 1050, 1330);
+        ctx.fillText(" - HTML5", 1050, 1360);
+
+
+
+
+
+
+
+
+        // //write text
+        // ctx.font = "20px Arial";
+        // ctx.fillText("Hello World", 10, 400);
+        // //write text
+        // ctx.font = "20px Arial";
+        // ctx.fillText("Hello World", 10, 400);
+    </script>
+</body>
+
+</html>

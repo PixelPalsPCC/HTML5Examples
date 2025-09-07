@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta lang="UTF-8">
+    <style>
+        #mycanvas {
+            border: 1px solid gold;
+        }
+    </style>
+</head>
+
+<body>
+    <p style="box-sizing: border-box; margin: 0px; padding: 0px; font: inherit;">
+        Canvas supports a two-dimensional drawing surface that you can program with JavaScript.</p>
+        
+    <br>
+    <canvas id="mycanvas" width="500" height="500"></canvas>
+
+    <script>
+        var c = document.getElementById("mycanvas");
+        var ctx = c.getContext("2d");
+
+
+
+        //Draw Linear Gradient
+        // Create gradient
+        var grd = ctx.createLinearGradient(0, 0, 200, 0);
+        grd.addColorStop(0, "red");
+        grd.addColorStop(1, "white");
+
+        // Fill with gradient
+        ctx.fillStyle = grd;
+        ctx.fillRect(10, 10, 150, 80)
+
+        //draw diagonal line
+        ctx.moveTo(100, 200);
+        ctx.lineTo(200, 350);
+        ctx.stroke();
+
+        //draw circle
+        ctx.beginPath();
+        ctx.arc(295, 50, 40, 0, 2 * Math.PI);
+        ctx.stroke();
+
+        //write text
+        ctx.font = "30px Arial";
+        ctx.fillText("Hello World", 10, 400);
+    </script>
+</body>
+
+</html>
